@@ -1,0 +1,7 @@
+[23/02/2026 17:09:26] [INFO] Error al iniciar el bot: The provided token is invalid!
+[23/02/2026 19:06:21] [INFO] Error al iniciar el bot: The provided token is invalid!
+[23/02/2026 19:07:49] [INFO] Error al iniciar el bot: The provided token is invalid!
+[23/02/2026 19:08:44] [INFO] El bot se ha iniciado correctamente y está listo.
+[23/02/2026 19:08:56] [INFO] Error de Base de Datos: No suitable driver found for jdbc:mariadb://192.168.100.250:3306/mala4rdo_db
+[23/02/2026 19:11:39] [INFO] El bot se ha iniciado correctamente y está listo.
+[23/02/2026 19:11:51] [INFO] Sanción (WARN) guardada en el Jail para: nimazu_zarmstrong_cndrc
