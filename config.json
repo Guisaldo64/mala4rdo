@@ -1,0 +1,35 @@
+{
+  "comandos": {
+    "-ban": "BAN",
+    "-b": "BAN",
+    "-kick": "KICK",
+    "-k": "KICK",
+    "-mute": "MUTE",
+    "-m": "MUTE",
+    "-warn": "WARN",
+    "-w": "WARN",
+    "-sh": "HISTORIAL_USUARIO",
+    "-sanctionhistory": "HISTORIAL_USUARIO",
+    "-shs": "HISTORIAL_MODERADOR",
+    "-exportar": "EXPORTAR_CONFIG",
+    "-export": "EXPORTAR_CONFIG",
+    "-importar": "IMPORTAR_CONFIG",
+    "-import": "IMPORTAR_CONFIG",
+    "-recargar": "RECARGAR_CONFIG",
+    "-reload": "RECARGAR_CONFIG",
+    "-refresh": "RECARGAR_CONFIG",
+    "-helloworld": "TEST"
+  },
+  "mensajes": {
+    "sin_permisos": "❌ No tienes permisos para usar este comando",
+    "menciona_usuario": "❌ Menciona a un usuario",
+    "sin_razon": "Sin razón",
+    "baneado": "Baneado",
+    "expulsado": "Expulsado",
+    "silenciado": "Silenciado",
+    "advertido": "Advertido"
+  },
+  "rolesAdmin": [],
+  "nombreServidor": "Mi Servidor",
+  "prefijo": "-"
+}

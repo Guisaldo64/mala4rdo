@@ -7,37 +7,47 @@ import net.dv8tion.jda.api.requests.GatewayIntent;
 
 public class Main {
     public static void main(String[] args) {
+        // Cargar configuración del bot
+        Config.cargarConfig();
+        
+        // Iniciar sincronizador de BD
+        Log.info("Inicializando sistema de multitarea...");
+        SincronizadorBD.iniciarSincronizacion();
+        
         Properties prop = new Properties();
         try {
-            // Cargar configuración desde el archivo externo
-            // Load configuration from external file
             prop.load(new FileInputStream("config.properties"));
             String token = prop.getProperty("BOT_TOKEN");
 
-            // Configuración inicial del bot (JDA)
-            // Initial bot setup (JDA)
             JDABuilder builder = JDABuilder.createDefault(token);
             
-            // Habilitar intención para leer contenido de mensajes
-            // Enable intent to read message content
+            // Habilitar intenciones necesarias
             builder.enableIntents(GatewayIntent.MESSAGE_CONTENT);
+            builder.enableIntents(GatewayIntent.GUILD_MESSAGES);
+            builder.enableIntents(GatewayIntent.DIRECT_MESSAGES);
             
-            // Registrar los controladores de eventos (Listeners) una sola vez
-            // Register event handlers (Listeners) only once
-            builder.addEventListeners(new MyListener(), new ModerationCommands());
+            // Registrar los listeners
+            builder.addEventListeners(
+                new MyListener(), 
+                new ModerationCommands(),
+                new ConfigCommands()
+            );
             
-            // Construir la conexión y esperar a que esté lista
-            // Build the connection and wait until ready
             builder.build().awaitReady();
             
-            // Registro de inicio exitoso
-            // Successful startup log
-            Log.info("Sistema Mala4rdo iniciado con éxito. / Mala4rdo system started successfully.");
+            Log.exito("Sistema Mala4rdo iniciado con éxito.");
+            Log.info("Estado de hilos: " + TaskManager.obtenerEstadoHilos());
+            
+            // Hook para detener gracefully
+            Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+                Log.info("Cerrando aplicación...");
+                TaskManager.detenerTodos();
+                Log.info("Adiós!");
+            }));
             
         } catch (Exception e) {
-            // Manejo de errores críticos en el arranque
-            // Critical startup error handling
-            Log.info("Fallo crítico en el inicio / Critical failure at startup: " + e.getMessage());
+            Log.error("Fallo crítico en el inicio: " + e.getMessage());
+            TaskManager.detenerTodos();
         }
     }
 }

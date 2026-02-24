@@ -1,2 +1,5 @@
 [23/02/2026 19:08:56] [WARN] Target: nimazu_zarmstrong_cndrc (1295468478592974900) | Staff: guisado64 (881040370132209726) | Razón: hola
 [23/02/2026 19:11:51] [WARN] Target: nimazu_zarmstrong_cndrc (1295468478592974900) | Staff: guisado64 (881040370132209726) | Razón: hola
+[24/02/2026 10:10:28] [WARN] Target: nimazu_zarmstrong_cndrc (1295468478592974900) | Staff: guisado64 (881040370132209726) | Razón: prueba
+[24/02/2026 10:10:35] [WARN] Target: guisado64 (881040370132209726) | Staff: guisado64 (881040370132209726) | Razón: prueba
+[24/02/2026 10:57:53] [WARN] Objetivo: nimazu_zarmstrong_cndrc (1295468478592974900) | Staff: guisado64 (881040370132209726) | Razón: prueba de hilos laptm

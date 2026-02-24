@@ -5,3 +5,64 @@
 [23/02/2026 19:08:56] [INFO] Error de Base de Datos: No suitable driver found for jdbc:mariadb://192.168.100.250:3306/mala4rdo_db
 [23/02/2026 19:11:39] [INFO] El bot se ha iniciado correctamente y está listo.
 [23/02/2026 19:11:51] [INFO] Sanción (WARN) guardada en el Jail para: nimazu_zarmstrong_cndrc
+[24/02/2026 10:05:59] [INFO] Fallo crítico en el inicio / Critical failure at startup: The provided token is invalid!
+[24/02/2026 10:09:02] [INFO] Fallo crítico en el inicio / Critical failure at startup: The provided token is invalid!
+[24/02/2026 10:10:13] [INFO] Sistema Mala4rdo iniciado con éxito. / Mala4rdo system started successfully.
+[24/02/2026 10:10:28] [INFO] DB Update: WARN guardado para / saved for nimazu_zarmstrong_cndrc
+[24/02/2026 10:10:29] [INFO] DM de advertencia enviado a / Warning DM sent to nimazu_zarmstrong_cndrc
+[24/02/2026 10:10:35] [INFO] DB Update: WARN guardado para / saved for guisado64
+[24/02/2026 10:10:36] [INFO] DM de advertencia enviado a / Warning DM sent to guisado64
+[24/02/2026 10:26:53] [INFO] Configuración guardada en config.json
+[24/02/2026 10:26:53] [INFO] Archivo de configuración por defecto creado: config.json
+[24/02/2026 10:26:55] [INFO] Sistema Mala4rdo iniciado con éxito.
+[24/02/2026 10:31:09] [INFO] Configuración cargada desde config.json
+[24/02/2026 10:31:11] [INFO] Sistema Mala4rdo iniciado con éxito.
+[24/02/2026 10:33:59] [INFO] Configuración cargada desde config.json
+[24/02/2026 10:34:02] [INFO] Sistema Mala4rdo iniciado con éxito.
+[24/02/2026 10:44:44] [INFO] Configuración cargada desde config.json
+[24/02/2026 10:44:47] [INFO] Sistema Mala4rdo iniciado con éxito.
+[24/02/2026 10:46:10] [INFO] Configuración cargada desde config.json
+[24/02/2026 10:46:14] [INFO] Sistema Mala4rdo iniciado con éxito.
+[24/02/2026 10:46:19] [COMANDO] Usuario: guisado64 | Comando: -exportar | Acción: EXPORTAR_CONFIG | Detalles: Detectado
+[24/02/2026 10:46:19] [PERMISOS] Usuario: guisado64 | Permiso: MODERATE_MEMBERS | Tiene: ✅ SÍ
+[24/02/2026 10:46:19] [PERMISOS] Usuario: guisado64 | Permiso: ADMINISTRATOR | Tiene: ✅ SÍ
+[24/02/2026 10:46:19] [EVENTO] Tipo: EXPORTAR | Descripción: Iniciando exportación de config.json por: guisado64
+[24/02/2026 10:46:19] [EXPORTAR] Usuario: guisado64 | Estado: Exitosa
+[24/02/2026 10:47:42] [COMANDO] Usuario: guisado64 | Comando: -export | Acción: EXPORTAR_CONFIG | Detalles: Detectado
+[24/02/2026 10:47:42] [PERMISOS] Usuario: guisado64 | Permiso: MODERATE_MEMBERS | Tiene: ✅ SÍ
+[24/02/2026 10:47:42] [PERMISOS] Usuario: guisado64 | Permiso: ADMINISTRATOR | Tiene: ✅ SÍ
+[24/02/2026 10:47:42] [EVENTO] Tipo: EXPORTAR | Descripción: Iniciando exportación de config.json por: guisado64
+[24/02/2026 10:47:42] [EXPORTAR] Usuario: guisado64 | Estado: Exitosa
+[24/02/2026 10:56:25] [INFO] Configuración cargada desde config.json
+[24/02/2026 10:56:25] [INFO] Inicializando sistema de multitarea...
+[24/02/2026 10:56:25] [EVENTO] Tipo: SINCRONIZADOR BD | Descripción: Iniciando sincronizador de base de datos
+[24/02/2026 10:56:25] [ÉXITO] Sincronizador de BD iniciado - Interval: cada 5 minutos
+[24/02/2026 10:56:27] [ÉXITO] Sistema Mala4rdo iniciado con éxito.
+[24/02/2026 10:56:27] [ERROR] Fallo crítico en el inicio: class java.util.concurrent.Executors$AutoShutdownDelegatedExecutorService cannot be cast to class java.util.concurrent.ThreadPoolExecutor (java.util.concurrent.Executors$AutoShutdownDelegatedExecutorService and java.util.concurrent.ThreadPoolExecutor are in module java.base of loader 'bootstrap')
+[24/02/2026 10:56:27] [INFO] Deteniendo TaskManager...
+[24/02/2026 10:56:27] [ÉXITO] TaskManager detenido correctamente
+[24/02/2026 10:56:41] [INFO] Configuración cargada desde config.json
+[24/02/2026 10:56:41] [INFO] Inicializando sistema de multitarea...
+[24/02/2026 10:56:41] [EVENTO] Tipo: SINCRONIZADOR BD | Descripción: Iniciando sincronizador de base de datos
+[24/02/2026 10:56:41] [ÉXITO] Sincronizador de BD iniciado - Interval: cada 5 minutos
+[24/02/2026 10:56:43] [ÉXITO] Sistema Mala4rdo iniciado con éxito.
+[24/02/2026 10:56:43] [ERROR] Fallo crítico en el inicio: class java.util.concurrent.Executors$AutoShutdownDelegatedExecutorService cannot be cast to class java.util.concurrent.ThreadPoolExecutor (java.util.concurrent.Executors$AutoShutdownDelegatedExecutorService and java.util.concurrent.ThreadPoolExecutor are in module java.base of loader 'bootstrap')
+[24/02/2026 10:56:43] [INFO] Deteniendo TaskManager...
+[24/02/2026 10:56:43] [ÉXITO] TaskManager detenido correctamente
+[24/02/2026 10:57:25] [INFO] Configuración cargada desde config.json
+[24/02/2026 10:57:25] [INFO] Inicializando sistema de multitarea...
+[24/02/2026 10:57:25] [EVENTO] Tipo: SINCRONIZADOR BD | Descripción: Iniciando sincronizador de base de datos
+[24/02/2026 10:57:25] [ÉXITO] Sincronizador de BD iniciado - Interval: cada 5 minutos
+[24/02/2026 10:57:29] [ÉXITO] Sistema Mala4rdo iniciado con éxito.
+[24/02/2026 10:57:29] [INFO] Estado de hilos: BD Activos: 0 | Bot Activos: 0 | Programadas: 1
+[24/02/2026 10:57:53] [COMANDO] Usuario: guisado64 | Comando: -warn | Acción: WARN | Detalles: Detectado
+[24/02/2026 10:57:53] [PERMISOS] Usuario: guisado64 | Permiso: MODERATE_MEMBERS | Tiene: ✅ SÍ
+[24/02/2026 10:57:53] [EVENTO] Tipo: COMANDO | Descripción: Ejecutando WARN
+[24/02/2026 10:57:53] [COMANDO] Usuario: guisado64 | Comando: WARN | Acción: Sanción | Detalles: Target: nimazu_zarmstrong_cndrc | Razón: prueba de hilos laptm
+[24/02/2026 10:57:53] [BD] Estado: Éxito | Detalles: Parámetros de BD cargados
+[24/02/2026 10:57:53] [EVENTO] Tipo: TAREA BD | Descripción: Iniciando tarea en hilo de base de datos
+[24/02/2026 10:57:53] [ÉXITO] WARN ejecutado: nimazu_zarmstrong_cndrc (1295468478592974900)
+[24/02/2026 10:57:53] [PERMISOS] Usuario: guisado64 | Permiso: ADMINISTRATOR | Tiene: ✅ SÍ
+[24/02/2026 10:57:53] [BD] Estado: Éxito | Detalles: WARN guardado para nimazu_zarmstrong_cndrc
+[24/02/2026 10:57:53] [EVENTO] Tipo: TAREA BD | Descripción: Tarea completada exitosamente
+[24/02/2026 10:57:54] [DM] Usuario: nimazu_zarmstrong_cndrc | Tipo: WARN | Estado: DM enviado correctamente

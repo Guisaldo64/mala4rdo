@@ -9,8 +9,8 @@ import java.io.FileInputStream;
 import java.io.IOException;
 
 /**
- * Gestor de la base de datos MariaDB alojada en el Jail de FreeBSD.
- * Manager for the MariaDB database hosted in the FreeBSD Jail.
+ * Gestor de la base de datos MariaDB
+ * Ejecuta operaciones en un hilo separado para no bloquear el bot
  */
 public class DatabaseManager {
     private static String url;
@@ -18,8 +18,6 @@ public class DatabaseManager {
     private static String pass;
     private static String dbName;
 
-    // Bloque estático para cargar la configuración al iniciar la clase
-    // Static block to load configuration when the class is initialized
     static {
         Properties prop = new Properties();
         try (FileInputStream fis = new FileInputStream("config.properties")) {
@@ -28,44 +26,59 @@ public class DatabaseManager {
             user = prop.getProperty("DB_USER");
             pass = prop.getProperty("DB_PASS");
             dbName = prop.getProperty("DB_NAME");
+            Log.bdConexion("Éxito", "Parámetros de BD cargados");
         } catch (IOException e) {
-            Log.info("Error cargando configuración de DB / Error loading DB config: " + e.getMessage());
+            Log.bdConexion("Error", "Error cargando configuración de BD: " + e.getMessage());
         }
     }
 
     /**
-     * Establece la conexión con la base de datos.
-     * Establishes the database connection.
+     * Establece la conexión con la base de datos
      */
     public static Connection getConnection() throws SQLException {
-        // Combinamos la URL base con el nombre de la base de datos (bot_test o mala4rdo_db)
-        // Combine the base URL with the database name (bot_test or mala4rdo_db)
         return DriverManager.getConnection(url + dbName, user, pass);
     }
 
     /**
-     * Registra una sanción en la tabla de la base de datos.
-     * Registers a sanction in the database table.
+     * Registra una sanción en la tabla de la base de datos
+     * Se ejecuta en un hilo separado para no bloquear el bot
      */
     public static void registrarSancion(String tipo, String uId, String uTag, String modId, String razon) {
-        String sql = "INSERT INTO sanciones (tipo, usuario_id, usuario_tag, moderador_id, razon) VALUES (?, ?, ?, ?, ?)";
-        
-        // Uso de try-with-resources para cerrar automáticamente la conexión
-        // Use of try-with-resources to automatically close the connection
-        try (Connection conn = getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        // Ejecutar en hilo de BD
+        TaskManager.ejecutarTareaBD(() -> {
+            String sql = "INSERT INTO sanciones (tipo, usuario_id, usuario_tag, moderador_id, razon) VALUES (?, ?, ?, ?, ?)";
             
-            pstmt.setString(1, tipo);    // BAN, MUTE, WARN...
-            pstmt.setString(2, uId);     // User ID
-            pstmt.setString(3, uTag);    // User Name/Tag
-            pstmt.setString(4, modId);   // Staff ID
-            pstmt.setString(5, razon);   // Reason
-            
-            pstmt.executeUpdate();
-            Log.info("DB Update: " + tipo + " guardado para / saved for " + uTag);
-            
+            try (Connection conn = getConnection();
+                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
+                
+                pstmt.setString(1, tipo);
+                pstmt.setString(2, uId);
+                pstmt.setString(3, uTag);
+                pstmt.setString(4, modId);
+                pstmt.setString(5, razon);
+                
+                pstmt.executeUpdate();
+                SincronizadorBD.incrementarEnCola();
+                Log.bdConexion("Éxito", tipo + " guardado para " + uTag);
+                
+            } catch (SQLException e) {
+                Log.bdConexion("Error", "Error en " + dbName + ": " + e.getMessage());
+            }
+        });
+    }
+
+    /**
+     * Obtiene información de la conexión
+     */
+    public static String obtenerEstadoBD() {
+        try (Connection conn = getConnection()) {
+            if (conn != null && !conn.isClosed()) {
+                return "BD Conectada ✅";
+            } else {
+                return "BD Desconectada ❌";
+            }
         } catch (SQLException e) {
-            Log.info("Error SQL en / SQL Error in " + dbName + ": " + e.getMessage());
+            return "BD Error: " + e.getMessage();
         }
     }
 }
